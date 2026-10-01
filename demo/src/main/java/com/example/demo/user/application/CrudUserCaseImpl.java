@@ -7,9 +7,6 @@ import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.Optional;
-
 @Service
 public class CrudUserCaseImpl implements CrudUserCase{
 
@@ -22,15 +19,15 @@ public class CrudUserCaseImpl implements CrudUserCase{
     }
 
     @Override
-    public User findByName(String name) {
-        return userRepository.findByName(name)
-                .orElseThrow(() -> new EntityNotFoundException("Person with " + name + " not found"));
+    public User findById(Long id) {
+        return userRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Person with " + id + " not found"));
     }
 
+
     @Override
-    public User update(String name, User updatedUser){
-        User userToUpdate = userRepository.findByName(name)
-                .orElseThrow(()->new EntityNotFoundException("Person with "+ name +" not found"));
+    public User update(Long id, User updatedUser){
+        User userToUpdate = findById(id);
 
         if (updatedUser.getName()!=null){
             userToUpdate.setName(updatedUser.getName());
@@ -43,15 +40,13 @@ public class CrudUserCaseImpl implements CrudUserCase{
         if (updatedUser.getUsername()!=null){
             userToUpdate.setUsername(updatedUser.getUsername());
         }
-        if (updatedUser.getMonthlyIncome() != 0.0f) {
+        if (updatedUser.getMonthlyIncome() != null) {
             userToUpdate.setMonthlyIncome(updatedUser.getMonthlyIncome());
         }
         if (updatedUser.getPassword() != null) {
             userToUpdate.setPassword(updatedUser.getPassword());
         }
-        if (updatedUser.getSavingGoal() != 0.0f) {
-            userToUpdate.setSavingGoal(updatedUser.getSavingGoal());
-        }
+
 
         return userRepository.save(userToUpdate);
 

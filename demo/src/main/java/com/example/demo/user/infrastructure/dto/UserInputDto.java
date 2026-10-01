@@ -7,8 +7,10 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.antlr.v4.runtime.misc.NotNull;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+
+import java.math.BigDecimal;
 
 
 @Getter
@@ -33,11 +35,9 @@ public class UserInputDto {
 
     @NotNull
     @PositiveOrZero(message = "El ingreso mensual debe ser 0 o superior")
-    private float monthlyIncome;
+    private BigDecimal monthlyIncome;
 
-    @NotNull
-    @PositiveOrZero(message = "La meta de ahorro debe ser 0 o superior")
-    private float savingGoal;
+
 
 
 }

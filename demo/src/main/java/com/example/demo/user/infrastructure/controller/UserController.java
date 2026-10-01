@@ -28,9 +28,9 @@ public class UserController {
         return new ResponseEntity<>(mapper.toPersonOutDto(createdPerson), HttpStatus.CREATED);
     }
 
-    @GetMapping
-    public ResponseEntity<UserOutDto>getPerson( @RequestParam String  name){
-        User user = crudUserCase.findByName(name);
+    @GetMapping("/{id}")
+    public ResponseEntity<UserOutDto> getPerson(@PathVariable Long id){
+        User user = crudUserCase.findById(id);
         UserOutDto userOutDto=mapper.toPersonOutDto(user);
         return ResponseEntity.ok(userOutDto);}
 

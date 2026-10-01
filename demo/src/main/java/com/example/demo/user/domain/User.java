@@ -5,7 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.text.DateFormat;
+import java.math.BigDecimal;
 
 
 @Getter
@@ -18,7 +18,7 @@ public class User {
     private String username;
     private String email;
     private String password;
-    private float monthlyIncome;
-    private float savingGoal;
+    private BigDecimal monthlyIncome;
+
 
 }

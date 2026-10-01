@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @Getter
 @Setter
 @AllArgsConstructor
@@ -29,9 +31,8 @@ public class UserJpa {
     @Column(nullable = false)
     private String password;
 
-    @Column(name = "monthly_income", nullable = false)
-    private Float monthlyIncome;
+    @Column(name = "monthly_income", nullable = false, precision = 12, scale = 2)
+    private BigDecimal monthlyIncome;
 
-    @Column(name = "saving_goal", nullable = false)
-    private Float savingGoal;
+
 }

@@ -6,9 +6,7 @@ import com.example.demo.user.infrastructure.mapper.UserMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Component
 public class UserJpaAdapter implements UserRepository {
@@ -28,17 +26,13 @@ public class UserJpaAdapter implements UserRepository {
 
 
     @Override
-    public Optional<User> findByName(String name) {
-        return jpaRepository.findByName(name).stream()
-                .map(entity -> mapper.toDomain(entity))
-                .findFirst();
+    public Optional<User> findById(Long id) {
+        return jpaRepository.findById(id).map(mapper::toDomain);
     }
 
     @Override
-    public List<User> findByUsername(String name) {
-        return jpaRepository.findByUsername(name).stream()
-                .map((entity) -> mapper.toDomain(entity))
-                .collect(Collectors.toList());
+    public Optional<User> findByUsername(String username) {
+        return jpaRepository.findByUsername(username).map(mapper::toDomain);
     }
 
     @Override
